@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAFORA | Pure Ceylon Tea</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo-box" data-nav="home">
+        <div class="logo-emblem">
+          <span class="logo-leaf">🍃</span>
+          <span class="logo-title">LEAFORA</span>
+          <span class="logo-sub">— CEYLON TEA —</span>
+          <span class="logo-tagline">Pure Ceylon Goodness</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item active" data-nav="home">Home</a>
+        <a href="#products" class="nav-item" data-nav="products">Products</a>
+        <a href="#brands" class="nav-item" data-nav="brands">Brands</a>
+        <a href="#about" class="nav-item" data-nav="about">About</a>
+        <a href="#contact" class="nav-item" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn" id="openLoginBtn">
+          <span id="userStatusText">Login</span>
+        </button>
+        <button class="action-btn cart-btn" id="openCartBtn">
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single-Page Dynamic Views -->
+  <main id="mainView">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="eyebrow-gold">PURE CEYLON TEA</span>
+        <h1>Discover the Taste of <span class="text-gold">Pure Ceylon</span></h1>
+        <p>Explore premium tea collections from trusted brands. Quality tea for every home and business.</p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-gold">Shop Now →</a>
+          <a href="#brands" class="btn btn-outline-light">Explore Brands</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTIONS SECTION -->
+    <section id="collections" class="section bg-cream">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-gold">OUR COLLECTION</span>
+          <h2>Explore Our Tea Collections</h2>
+          <p>Discover quality tea for every taste.</p>
+        </div>
+
+        <div class="collections-grid">
+          <div class="collection-card" data-filter-category="Plain Tea">
+            <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="collection-body">
+              <h3>Plain Tea</h3>
+              <p>Pure Ceylon Tea Powder</p>
+              <span class="link-gold">Explore Collection →</span>
+            </div>
+          </div>
+
+          <div class="collection-card" data-filter-category="Flavoured Tea">
+            <div class="collection-img" style="background-image: url('https://images.unsplash.com/photo-1563822249366-3efb23b8e0c9?auto=format&fit=crop&w=900&q=80');"></div>
+            <div class="collection-body">
+              <h3>Flavoured Tea</h3>
+              <p>Unique Flavours and Blends</p>
+              <span class="link-gold">Explore Collection →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS SECTION (Dynamic Filtering by Category & Brand) -->
+    <section id="products" class="section bg-cream border-top-subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-gold">LEAFORA SELECTION</span>
+          <h2 id="productSectionTitle">Explore Plain Tea</h2>
+          <p>Quality tea for every home and business.</p>
+        </div>
+
+        <!-- Dynamic Filter Controls -->
+        <div class="filter-bar">
+          <div class="filter-tabs" id="categoryTabs">
+            <button class="filter-tab active" data-category="Plain Tea">Plain Tea</button>
+            <button class="filter-tab" data-category="Flavoured Tea">Flavoured Tea</button>
+            <button class="filter-tab" data-category="All">All Products</button>
+          </div>
+          <div class="filter-status" id="activeBrandFilter" style="display: none;">
+            <span>Brand: <strong id="selectedBrandLabel"></strong></span>
+            <button id="clearBrandFilter" class="clear-btn">✕ Clear</button>
+          </div>
+        </div>
+
+        <!-- Products Grid (Populated via JS) -->
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <!-- BRANDS SECTION -->
+    <section id="brands" class="section bg-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow-gold">OUR BRANDS</span>
+          <h2>Explore Our Tea Brands</h2>
+          <p>Quality tea from trusted brands.</p>
+        </div>
+
+        <!-- 23 Brands Grid (Populated via JS) -->
+        <div class="brands-grid" id="brandsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section bg-cream">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <span class="eyebrow-gold">WELCOME TO LEAFORA</span>
+            <h2>Bringing the Taste of Ceylon Tea Closer to You</h2>
+            <p>Leafora is a tea distribution business based in Nintavur, Sri Lanka.</p>
+            <p>We provide a variety of quality tea products from different brands to individual customers, tea shops and businesses.</p>
+            <p>Our goal is to make quality tea products easily accessible through convenient retail and wholesale ordering.</p>
+          </div>
+          <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=900&q=80" alt="Ceylon Tea Estate & Teapot" />
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Multiple Brands</h3>
+            <p>Explore tea products from different brands.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Retail &amp; Wholesale</h3>
+            <p>Solutions for individual and business customers.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Convenient Delivery</h3>
+            <p>Delivery options for customer orders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section bg-cream border-top-subtle">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p class="contact-intro">Have questions about our tea products? Contact Leafora for retail and wholesale inquiries.</p>
+
+            <div class="info-block">
+              <strong>Business Name:</strong>
+              <p>LEAFORA - CEYLON TEA</p>
+            </div>
+
+            <div class="info-block">
+              <strong>Phone:</strong>
+              <p><a href="tel:+94758526899" class="phone-link">+94 75 852 6899</a></p>
+            </div>
+
+            <div class="info-block">
+              <strong>Address:</strong>
+              <p>72/A Moulana Road,<br />Nintavur 14,<br />Sri Lanka.</p>
+            </div>
+
+            <a href="https://wa.me/94758526899?text=Hello%20Leafora,%20I%20would%20like%20to%20inquire%20about%20your%20Ceylon%20tea%20products." target="_blank" rel="noopener" class="btn btn-green">
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          <div class="contact-form-wrapper">
+            <h2>Send Us a Message</h2>
+            <form id="contactForm" class="contact-form">
+              <input type="text" id="contactName" placeholder="Your Name" required />
+              <input type="email" id="contactEmail" placeholder="Your Email" required />
+              <input type="text" id="contactSubject" placeholder="Subject" required />
+              <textarea id="contactMessage" rows="5" placeholder="Your Message" required></textarea>
+              <button type="submit" class="btn btn-green btn-block">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LOGIN / REGISTER MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="auth-card">
+      <button class="modal-close" id="closeAuthModal">✕</button>
+
+      <!-- Login Form -->
+      <div id="loginView">
+        <h2>Welcome Back!</h2>
+        <p class="auth-subtitle">Login to your Leafora account</p>
+
+        <form id="loginForm">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="Enter your email" required />
+
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+
+          <div class="auth-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" /> Remember me
+            </label>
+            <a href="#" class="forgot-link" id="forgotPwdLink">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-green btn-block">Login</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Don't have an account?</p>
+          <a href="#" class="gold-action-link" id="switchToRegister">Create Account</a>
+          <a href="#" class="back-home-link" id="backHomeFromLogin">← Back to Home</a>
+        </div>
+      </div>
+
+      <!-- Create Account Form -->
+      <div id="registerView" style="display: none;">
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Join Leafora for retail &amp; wholesale orders</p>
+
+        <form id="registerForm">
+          <label for="regName">Full Name / Business Name</label>
+          <input type="text" id="regName" placeholder="Enter your name" required />
+
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="Enter your email" required />
+
+          <label for="regType">Account Type</label>
+          <select id="regType">
+            <option value="Retail Customer">Retail Customer</option>
+            <option value="Tea Shop / Wholesale">Tea Shop / Wholesale</option>
+          </select>
+
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Create a password" required />
+
+          <button type="submit" class="btn btn-green btn-block">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have an account?</p>
+          <a href="#" class="gold-action-link" id="switchToLogin">Login Here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Your Tea Inquiry Cart</h3>
+        <button class="modal-close" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cartItemsContainer">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div class="drawer-footer">
+        <p class="cart-note">Prices depend on retail or wholesale quantity. Send your cart directly via WhatsApp for an instant quote.</p>
+        <button class="btn btn-green btn-block" id="checkoutWhatsAppBtn">Order / Inquire via WhatsApp</button>
+        <button class="btn btn-outline-dark btn-block" id="clearCartBtn" style="margin-top: 8px;">Clear Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastNotification"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 <strong>LEAFORA - CEYLON TEA</strong> | 72/A Moulana Road, Nintavur 14, Sri Lanka.</p>
+      <p>Phone: +94 75 852 6899</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

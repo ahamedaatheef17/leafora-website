@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAFORA | Admin Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: #0f4c24;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      padding: 30px 26px;
+      border-radius: 14px;
+      border-top: 5px solid #eab338;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+    h1 { color: #0f4c24; font-size: 1.4rem; margin-bottom: 6px; text-align: center; }
+    p { color: #5a6570; font-size: 0.85rem; margin-bottom: 20px; text-align: center; }
+    label { display: block; font-size: 0.85rem; font-weight: 700; color: #0f4c24; margin-bottom: 5px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+    }
+    button {
+      width: 100%;
+      background: #0f4c24;
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { background: #0a381a; }
+    .err { color: #b91c1c; font-size: 0.85rem; margin-bottom: 12px; text-align: center; display: none; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>LEAFORA Admin</h1>
+    <p>Enter credentials to access dashboard</p>
+    <div class="err" id="errMsg"></div>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" required autocomplete="username" />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required autocomplete="current-password" />
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const errEl = document.getElementById("errMsg");
+      errEl.style.display = "none";
+
+      const res = await fetch("../api/admin_auth.php?action=login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("username").value.trim(),
+          password: document.getElementById("password").value
+        })
+      });
+      const out = await res.json();
+
+      if (res.ok && out.success) {
+        window.location.href = "home.html";
+      } else {
+        errEl.textContent = out.error || "Login failed";
+        errEl.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

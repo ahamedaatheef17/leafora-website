@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEAFORA | Admin Home</title>
+  <style>
+    :root {
+      --green-dark: #0f4c24;
+      --green-hover: #0a381a;
+      --gold: #eab338;
+      --cream-bg: #f8f6ee;
+      --white: #ffffff;
+      --text-dark: #1f2933;
+      --text-muted: #5a6570;
+      --border-light: #e2dfd3;
+      --danger: #b91c1c;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--cream-bg);
+      color: var(--text-dark);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= NAVBAR ================= */
+    .admin-navbar {
+      background-color: var(--green-dark);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .admin-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      background: var(--white);
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .logo-emblem {
+      background: radial-gradient(circle, #185c2e 0%, #0a3619 100%);
+      border: 2px solid var(--gold);
+      border-radius: 50% / 22%;
+      padding: 3px 12px;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .logo-title {
+      display: block;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    .logo-sub {
+      display: block;
+      font-size: 0.5rem;
+      letter-spacing: 1.2px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .admin-badge-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .admin-sub-text {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #14361d;
+    }
+
+    .btn-gold:hover {
+      background-color: #d9a126;
+    }
+
+    .btn-outline-light {
+      border-color: rgba(255, 255, 255, 0.55);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-green {
+      background-color: var(--green-dark);
+      color: var(--white);
+    }
+
+    .btn-green:hover {
+      background-color: var(--green-hover);
+    }
+
+    .btn-edit {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-edit:hover {
+      background: #fde68a;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-del:hover {
+      background: #fecaca;
+    }
+
+    /* ================= LAYOUT ================= */
+    .container {
+      max-width: 1280px;
+      margin: 28px auto;
+      padding: 0 24px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 13px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: var(--white);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--green-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--green-dark);
+      background: #faf8f1;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eef6f0;
+      color: var(--green-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 3px 5px 3px 0;
+    }
+
+    .list-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    /* ================= EDIT MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      color: var(--green-dark);
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .btn-cancel {
+      background: #e5e7eb;
+      color: var(--text-dark);
+    }
+
+    .btn-cancel:hover {
+      background: #d1d5db;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--green-dark);
+      color: var(--white);
+      padding: 13px 20px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .forms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP ADMIN NAVBAR -->
+  <header class="admin-navbar">
+    <div class="admin-nav-inner">
+      <div class="brand-header">
+        <a href="../index.html" class="logo-box" title="Go to Storefront">
+          <div class="logo-emblem">
+            <span class="logo-title">LEAFORA</span>
+            <span class="logo-sub">— CEYLON TEA —</span>
+          </div>
+        </a>
+        <div>
+          <div class="admin-badge-title">Admin Home Dashboard</div>
+          <div class="admin-sub-text">Manage Brands, Products, Weights &amp; Retail/Wholesale Catalog</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn btn-gold" id="refreshBtn" type="button">↻ Refresh Data</button>
+        <button class="btn btn-outline-light" id="logoutBtn" type="button">Logout</button>
+        <a href="../index.html" class="btn btn-outline-light">← View Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SUMMARY STATS -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Brands</div>
+        <div class="stat-value" id="statBrands">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value" id="statProducts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cart Inquiries</div>
+        <div class="stat-value" id="statInquiries">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Contact Messages</div>
+        <div class="stat-value" id="statMessages">0</div>
+      </div>
+    </section>
+
+    <!-- ADD FORMS (BRAND, PRODUCT, WEIGHT/PRICE) -->
+    <section class="forms-grid">
+      <!-- 1. Add Brand -->
+      <div class="card">
+        <h2>1. Add Tea Brand</h2>
+        <form id="brandForm">
+          <label for="brandName">Brand Name</label>
+          <input type="text" id="brandName" placeholder="e.g., Dilmah" required />
+          <button type="submit" class="btn btn-green" style="width:100%;">Add Brand</button>
+        </form>
+      </div>
+
+      <!-- 2. Add Product -->
+      <div class="card">
+        <h2>2. Add Tea Product</h2>
+        <form id="productForm">
+          <label for="prodName">Product Name</label>
+          <input type="text" id="prodName" placeholder="e.g., Ceylon Gold Tea" required />
+
+          <label for="prodBrand">Brand</label>
+          <select id="prodBrand" required></select>
+
+          <label for="prodCategory">Category</label>
+          <select id="prodCategory">
+            <option value="Plain Tea">Plain Tea</option>
+            <option value="Flavoured Tea">Flavoured Tea</option>
+          </select>
+
+          <label for="prodImage">Image URL</label>
+          <input type="text" id="prodImage" placeholder="https://images.unsplash.com/..." />
+
+          <label for="prodDesc">Description</label>
+          <textarea id="prodDesc" rows="2" placeholder="Short product description"></textarea>
+
+          <button type="submit" class="btn btn-green" style="width:100%;">Add Product</button>
+        </form>
+      </div>
+
+      <!-- 3. Add Weight & Price -->
+      <div class="card">
+        <h2>3. Add Weight &amp; Price</h2>
+        <form id="weightForm">
+          <label for="weightProduct">Select Product</label>
+          <select id="weightProduct" required></select>
+
+          <label for="weightLabel">Weight / Pack Size</label>
+          <input type="text" id="weightLabel" placeholder="e.g., 250g or 5kg Wholesale" required />
+
+          <label for="weightPrice">Price (LKR - Optional)</label>
+          <input type="number" step="0.01" id="weightPrice" placeholder="e.g., 850.00" />
+
+          <label for="weightStock">Stock Quantity</label>
+          <input type="number" id="weightStock" value="20" min="0" />
+
+          <button type="submit" class="btn btn-green" style="width:100%;">Save Weight / Price</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRODUCTS & WEIGHTS MANAGEMENT TABLE -->
+    <section class="card">
+      <h2>Products, Weights &amp; Prices</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Brand</th>
+              <th>Category</th>
+              <th>Weights, Prices &amp; Stock</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody">
+            <tr><td colspan="5" style="color: var(--text-muted);">Loading products...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BRANDS MANAGEMENT -->
+    <section class="card">
+      <h2>Active Tea Brands</h2>
+      <div id="brandsList" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span style="color: var(--text-muted);">Loading brands...</span>
+      </div>
+    </section>
+
+    <!-- INQUIRIES & MESSAGES -->
+    <section class="two-col-grid">
+      <div class="card">
+        <h2>Recent Cart Inquiries</h2>
+        <div id="inquiriesList">
+          <p style="color: var(--text-muted);">Loading inquiries...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Recent Contact Messages</h2>
+        <div id="messagesList">
+          <p style="color: var(--text-muted);">Loading messages...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- EDIT WEIGHT / PRICE / STOCK MODAL -->
+  <div class="modal-backdrop" id="editWeightModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Weight, Price &amp; Stock</h3>
+        <button type="button" class="modal-close" id="closeEditModal">&times;</button>
+      </div>
+      <form id="editWeightForm">
+        <input type="hidden" id="editWeightId" />
+
+        <label for="editWeightLabel">Weight / Pack Size</label>
+        <input type="text" id="editWeightLabel" required />
+
+        <label for="editWeightPrice">Price (LKR - Leave blank for Contact Price)</label>
+        <input type="number" step="0.01" id="editWeightPrice" placeholder="e.g., 850.00" />
+
+        <label for="editWeightStock">Stock Quantity</label>
+        <input type="number" id="editWeightStock" min="0" required />
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-cancel" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-green">Update Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastNotification"></div>
+
+  <script>
+    const API_URL = "../api/admin_api.php";
+    let currentProducts = [];
+
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    async function loadDashboard() {
+      try {
+        const res = await fetch(`${API_URL}?action=dashboard`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          if (res.status === 401) {
+            window.location.href = "login.html";
+            return;
+          }
+          showToast(data.error || "Failed to load dashboard data");
+          return;
+        }
+
+        const brands = Array.isArray(data.brands) ? data.brands : [];
+        const products = Array.isArray(data.products) ? data.products : [];
+        const inquiries = Array.isArray(data.inquiries) ? data.inquiries : [];
+        const messages = Array.isArray(data.messages) ? data.messages : [];
+        currentProducts = products;
+
+        document.getElementById("statBrands").textContent = brands.length;
+        document.getElementById("statProducts").textContent = products.length;
+        document.getElementById("statInquiries").textContent = inquiries.length;
+        document.getElementById("statMessages").textContent = messages.length;
+
+        const prodBrandSelect = document.getElementById("prodBrand");
+        prodBrandSelect.innerHTML = brands.length
+          ? brands.map(b => `<option value="${b.id}">${escapeHtml(b.name)}</option>`).join("")
+          : `<option value="">No brands available</option>`;
+
+        document.getElementById("brandsList").innerHTML = brands.length
+          ? brands.map(b => `
+              <span class="pill">
+                ${escapeHtml(b.name)}
+                <button type="button" class="btn-del" onclick="deleteBrand(${b.id})" title="Delete Brand">✕</button>
+              </span>
+            `).join("")
+          : `<span style="color: var(--text-muted);">No brands found.</span>`;
+
+        const weightProductSelect = document.getElementById("weightProduct");
+        weightProductSelect.innerHTML = products.length
+          ? products.map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${escapeHtml(p.brand_name)})</option>`).join("")
+          : `<option value="">Add a product first</option>`;
+
+        document.getElementById("productsTableBody").innerHTML = products.length
+          ? products.map(p => {
+              const weightsHtml = Array.isArray(p.weights) && p.weights.length
+                ? p.weights.map(w => {
+                    const priceLabel = w.price !== null && w.price !== "" ? ` • LKR ${escapeHtml(w.price)}` : "";
+                    return `
+                      <span class="pill">
+                        ${escapeHtml(w.weight_label)}${priceLabel} (Stock: ${escapeHtml(w.stock)})
+                        <button type="button" class="btn-edit" onclick="openEditWeight(${p.id}, ${w.id})" title="Edit Price/Stock">✎</button>
+                        <button type="button" class="btn-del" onclick="deleteWeight(${w.id})" title="Remove Weight">×</button>
+                      </span>
+                    `;
+                  }).join("")
+                : `<span style="color: var(--text-muted); font-size: 0.85rem;">No weights added yet</span>`;
+
+              return `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(p.name)}</strong>
+                    ${p.description ? `<br><small style="color: var(--text-muted);">${escapeHtml(p.description)}</small>` : ""}
+                  </td>
+                  <td>${escapeHtml(p.brand_name)}</td>
+                  <td>${escapeHtml(p.category)}</td>
+                  <td>${weightsHtml}</td>
+                  <td>
+                    <button type="button" class="btn-del" onclick="deleteProduct(${p.id})">Delete</button>
+                  </td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="5" style="color: var(--text-muted); text-align:center;">No products found.</td></tr>`;
+
+        document.getElementById("inquiriesList").innerHTML = inquiries.length
+          ? inquiries.map(inq => `
+              <div class="list-item">
+                <strong>Inquiry #${escapeHtml(inq.id)}</strong> • <span style="color: var(--green-dark); font-weight:600;">${escapeHtml(inq.channel)}</span> • <small style="color: var(--text-muted);">${escapeHtml(inq.created_at)}</small><br>
+                <code style="font-size: 0.8rem; word-break: break-all;">${escapeHtml(inq.items_json)}</code>
+              </div>
+            `).join("")
+          : `<p style="color: var(--text-muted);">No cart inquiries recorded yet.</p>`;
+
+        document.getElementById("messagesList").innerHTML = messages.length
+          ? messages.map(m => `
+              <div class="list-item">
+                <strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.email)}) • <small style="color: var(--text-muted);">${escapeHtml(m.created_at)}</small><br>
+                <strong>Subject:</strong> ${escapeHtml(m.subject)}<br>
+                <span style="color: var(--text-muted);">${escapeHtml(m.message)}</span>
+              </div>
+            `).join("")
+          : `<p style="color: var(--text-muted);">No contact messages received yet.</p>`;
+      } catch (err) {
+        console.error(err);
+        showToast("Error connecting to admin API");
+      }
+    }
+
+    // Modal helpers
+    const editModal = document.getElementById("editWeightModal");
+    function closeEditModal() {
+      editModal.classList.remove("open");
+    }
+
+    window.openEditWeight = function openEditWeight(productId, weightId) {
+      const product = currentProducts.find(p => Number(p.id) === Number(productId));
+      if (!product || !Array.isArray(product.weights)) return;
+
+      const weight = product.weights.find(w => Number(w.id) === Number(weightId));
+      if (!weight) return;
+
+      document.getElementById("editWeightId").value = weight.id;
+      document.getElementById("editWeightLabel").value = weight.weight_label;
+      document.getElementById("editWeightPrice").value = weight.price ?? "";
+      document.getElementById("editWeightStock").value = weight.stock ?? 0;
+      editModal.classList.add("open");
+    };
+
+    document.getElementById("closeEditModal").addEventListener("click", closeEditModal);
+    document.getElementById("cancelEditBtn").addEventListener("click", closeEditModal);
+    editModal.addEventListener("click", e => {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    document.getElementById("editWeightForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = {
+        id: document.getElementById("editWeightId").value,
+        weight_label: document.getElementById("editWeightLabel").value.trim(),
+        price: document.getElementById("editWeightPrice").value,
+        stock: document.getElementById("editWeightStock").value
+      };
+
+      const res = await fetch(`${API_URL}?action=update_weight`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Updated");
+      if (res.ok) {
+        closeEditModal();
+        loadDashboard();
+      }
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      loadDashboard();
+      showToast("Dashboard refreshed");
+    });
+
+    document.getElementById("brandForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const name = document.getElementById("brandName").value.trim();
+      const res = await fetch(`${API_URL}?action=add_brand`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name })
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Done");
+      if (res.ok) {
+        e.target.reset();
+        loadDashboard();
+      }
+    });
+
+    document.getElementById("productForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById("prodName").value.trim(),
+        brand_id: document.getElementById("prodBrand").value,
+        category: document.getElementById("prodCategory").value,
+        image_url: document.getElementById("prodImage").value.trim(),
+        description: document.getElementById("prodDesc").value.trim()
+      };
+      const res = await fetch(`${API_URL}?action=add_product`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Done");
+      if (res.ok) {
+        e.target.reset();
+        loadDashboard();
+      }
+    });
+
+    document.getElementById("weightForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const payload = {
+        product_id: document.getElementById("weightProduct").value,
+        weight_label: document.getElementById("weightLabel").value.trim(),
+        price: document.getElementById("weightPrice").value,
+        stock: document.getElementById("weightStock").value
+      };
+      const res = await fetch(`${API_URL}?action=add_weight`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Done");
+      if (res.ok) {
+        e.target.reset();
+        document.getElementById("weightStock").value = "20";
+        loadDashboard();
+      }
+    });
+
+    window.deleteBrand = async function deleteBrand(id) {
+      if (!confirm("Delete this brand? Associated products will also be removed.")) return;
+      const res = await fetch(`${API_URL}?action=delete_brand`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id })
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Deleted");
+      loadDashboard();
+    };
+
+    window.deleteProduct = async function deleteProduct(id) {
+      if (!confirm("Delete this product and its weights?")) return;
+      const res = await fetch(`${API_URL}?action=delete_product`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id })
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Deleted");
+      loadDashboard();
+    };
+
+    window.deleteWeight = async function deleteWeight(id) {
+      const res = await fetch(`${API_URL}?action=delete_weight`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id })
+      });
+      const out = await res.json();
+      showToast(out.message || out.error || "Removed");
+      loadDashboard();
+    };
+
+    async function checkAdminAuth() {
+      try {
+        const res = await fetch("../api/admin_auth.php?action=check");
+        const data = await res.json();
+        if (!res.ok || !data.authenticated) {
+          window.location.href = "login.html";
+          return false;
+        }
+        return true;
+      } catch (err) {
+        console.error(err);
+        window.location.href = "login.html";
+        return false;
+      }
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("../api/admin_auth.php?action=logout", { method: "POST" });
+      window.location.href = "login.html";
+    });
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      if (await checkAdminAuth()) {
+        loadDashboard();
+      }
+    });
+  </script>
+</body>
+</html>
